@@ -55,9 +55,9 @@
 
 下架时**保留模板目录在仓库里**，只从 `FRAMEWORKS`、`HELP_MESSAGE`、README、`package.json` 的 `files` 四处摘除。保留是为了给 v1.3.0 的修复留底；摘出 `files` 则顺带解决了「把上游作者的 FUNDING/LICENSE 发出去」这个合规问题。
 
-### 决策二：CLAUDE.md / ROADMAP.md 不进版本库
+### 决策二：AGENTS.md / ROADMAP.md 不进版本库
 
-与 todo-scripts 一致：`CLAUDE.md`、`ROADMAP.md`、`spec.md` 加进 `.gitignore` 的「个人维护，不进版本库」一节，只存在于本地工作副本。`docs/superpowers/` 下的 spec 和 plan 正常提交。
+与 todo-scripts 一致：`AGENTS.md`、`ROADMAP.md`、`spec.md` 加进 `.gitignore` 的「个人维护，不进版本库」一节，只存在于本地工作副本。`docs/superpowers/` 下的 spec 和 plan 正常提交。
 
 理由是排期表里会有个人决策记录、遗留问题、以及「这条为什么搁置」这类判断——这些对协作者是噪音，对公开仓库的读者更是。而两个仓库用同一套约定，切换时的心智负担为零。
 
@@ -75,7 +75,7 @@
 
 | 文件 | 是否进版本库 | 内容 |
 |:--|:--:|:--|
-| `CLAUDE.md` | 否 | 架构说明、命令与三个 scripts 陷阱、npm 打包隐藏规则、约定 |
+| `AGENTS.md` | 否 | 架构说明、命令与三个 scripts 陷阱、npm 打包隐藏规则、约定 |
 | `ROADMAP.md` | 否 | 26 条待办切成 v1.1.0 ~ v1.4.0 四个版本 + 候选池，附维护规则 |
 | `docs/superpowers/specs/2026-09-04-workflow-and-audit-design.md` | 是 | 本文件 |
 | `.gitignore` | 是 | 追加「个人维护，不进版本库」一节 |

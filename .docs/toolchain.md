@@ -4,7 +4,7 @@
 不读的后果：pnpm 11 的三条变更、TS 被压在 6.x 的原因、`engines` 与 devDependencies 的
 区别，每一条都有人踩过；`pre-commit` 的 `--config` 漏掉会让提交挂死 7 分钟。
 
-> 本文件随仓库走（2026-09-21 起 `.docs/` 已纳入版本管理，`package.json` 的 `files` 不含它，不会发进 npm 包）。现役禁令在 [CLAUDE.md](../CLAUDE.md)。
+> 本文件随仓库走（2026-09-21 起 `.docs/` 已纳入版本管理，`package.json` 的 `files` 不含它，不会发进 npm 包）。现役禁令在 [AGENTS.md](../AGENTS.md)。
 
 ---
 

@@ -19,7 +19,7 @@
 - **`template-vue-dev` 不在本次同步范围内**——它来自 `Hub-yang/my-vue-dev-template`，有独立上游。
 - **模板改动必须真装一次、真构建一次，npm 与 pnpm 都要跑**（四条验证标准第三条）。
 - **E2E 不许联网**，`sync:check` 只能手动跑，不进 CI、不进 `build:prod`。
-- 代码注释中文；commit message 英文走 Conventional Commits；提交走 `/commit` skill。
+- 代码注释中文；commit message 英文走 Conventional Commits；提交走 `$commit` skill。
 - `src/` 里不许出现 `process.exit()`。
 
 ---
@@ -31,7 +31,7 @@
   `template-vue/package.json`、`template-vue-ts/package.json`、
   `template-lit/package.json`、`template-lit-ts/package.json`
 - Modify: `tests/constants.test.ts`（在既有的 vite 主版本断言之后追加两条）
-- Modify: `CLAUDE.md`（补契约第 3 条）、`.docs/templates.md`（收容被腾出的证据）
+- Modify: `AGENTS.md`（补契约第 3 条）、`.docs/templates.md`（收容被腾出的证据）
 
 **Interfaces:**
 - Consumes: 无（不依赖其它任务）
@@ -126,9 +126,9 @@ Expected: 四条命令退出码全部为 0。
 而本次动的正是 `typescript` 与 `@vue/tsconfig` 两个直接影响它的包。
 **把真实输出贴进报告**，不要只说「通过」。
 
-- [ ] **Step 6: 在 CLAUDE.md 补契约第 3 条，并腾出体积**
+- [ ] **Step 6: 在 AGENTS.md 补契约第 3 条，并腾出体积**
 
-⚠️ `CLAUDE.md` 当前 12 285 字节，预算 12 288，**只剩 3 字节**。先腾后加：
+⚠️ `AGENTS.md` 当前 12 285 字节，预算 12 288，**只剩 3 字节**。先腾后加：
 
 腾：把「模板」一节里 `vite` 主版本那条的证据句删短——
 `- **`vite` 主版本必须 ≥ 8。** vite 7 依赖 esbuild 的 build script，pnpm 11 遇到未放行的 build script
@@ -142,14 +142,14 @@ Expected: 四条命令退出码全部为 0。
 `- **模板依赖版本以 create-vite 官方为准，不追 npm 最新。** `@types/node` 主版本要跟 `engines`
 对齐（官方停在 24 而非 26，追最新等于给 Node 20 用户发错类型）。同步方式见 `pnpm sync:check`。`
 
-然后 `wc -c CLAUDE.md` 确认 ≤ 12288。删掉的证据原文追加进 `.docs/templates.md`。
+然后 `wc -c AGENTS.md` 确认 ≤ 12288。删掉的证据原文追加进 `.docs/templates.md`。
 
 - [ ] **Step 7: 跑完整门禁并提交**
 
 ```bash
 pnpm typecheck && pnpm lint && pnpm test
 ```
-Expected: 三条全绿。然后走 `/commit` skill 提交，message 用英文，形如
+Expected: 三条全绿。然后走 `$commit` skill 提交，message 用英文，形如
 `chore(templates): align built-in template deps with upstream create-vite`。
 
 ---
@@ -162,7 +162,7 @@ Expected: 三条全绿。然后走 `/commit` skill 提交，message 用英文，
 - Modify: `tests/entry.test.ts:113-114`（注册表污染钉子的硬编码期望）
 - Modify: `tests/utils.test.ts:177-235`（fixture 改指 `nuxi init`）
 - Modify: `README.md:98-99`（删两行）
-- Modify: `CLAUDE.md`（补契约第 1、2 条）
+- Modify: `AGENTS.md`（补契约第 1、2 条）
 
 **Interfaces:**
 - Consumes: 无
@@ -250,7 +250,7 @@ Expected: 全部 PASS。
 另外两种前缀语法。**改完必须重跑 `pnpm vitest run tests/utils.test.ts` 确认五个包管理器
 的改写分支仍然各有断言**（`npm exec` → `pnpm dlx` / `yarn dlx` / `bun x` / `deno run -A npm:`）。
 
-- [ ] **Step 6: 在 CLAUDE.md 补契约第 1、2 条**
+- [ ] **Step 6: 在 AGENTS.md 补契约第 1、2 条**
 
 在「模板」一节追加：
 
@@ -270,7 +270,7 @@ Expected: 全部 PASS。
 pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e
 ```
 Expected: 全绿。E2E 必须跑——`cli-basics.e2e.test.ts` 与 `scaffold.e2e.test.ts` 都有
-依赖模板清单的断言。然后走 `/commit` skill，message 形如
+依赖模板清单的断言。然后走 `$commit` skill，message 形如
 `feat(templates)!: drop the two vitesse passthrough variants`。
 **`!` 标记是有意的**：这是 breaking change。
 
@@ -435,7 +435,7 @@ Expected: 若 Task 1 已完成，六个模板全部 `✓`，退出码 0。若尚
 ```bash
 pnpm typecheck && pnpm lint && pnpm test
 ```
-Expected: 全绿。然后走 `/commit` skill，message 形如
+Expected: 全绿。然后走 `$commit` skill，message 形如
 `feat(scripts): add sync:check to detect template drift from create-vite`。
 
 ---
@@ -444,6 +444,6 @@ Expected: 全绿。然后走 `/commit` skill，message 形如
 
 - [ ] 在 [`.docs/roadmap.md`](../roadmap.md) 把 CTV-46/47/48 标 ✅、清空「进行中」，
       并在 [`.docs/timeline.md`](../timeline.md) 补一行（写清实测证据，不是「做完了」）。
-- [ ] 把三条契约是否真的进了 `CLAUDE.md` 复核一遍，且 `wc -c CLAUDE.md` ≤ 12288。
+- [ ] 把三条契约是否真的进了 `AGENTS.md` 复核一遍，且 `wc -c AGENTS.md` ≤ 12288。
 - [ ] **版本号交给 Hubery 定**：CTV-47 是 breaking change，major 还是 minor 由改动性质定。
       Claude 到发版这一步停手。

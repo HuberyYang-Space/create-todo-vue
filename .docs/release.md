@@ -20,12 +20,12 @@
 
 ### 分工：`npm login` 与 `pnpm release` 由 Hubery 亲自执行
 
-**Claude 不跑这两条命令，也不要试图绕开**——不要自己拆成 `bumpp` + `npm publish`，不要另找 registry 认证方式。两条都必须有人在场：
+**Codex 不跑这两条命令，也不要试图绕开**——不要自己拆成 `bumpp` + `npm publish`，不要另找 registry 认证方式。两条都必须有人在场：
 
 - `npm publish` 受 2FA 保护，要验证器上的一次性码（实测报 `npm error code EOTP`），Claude 拿不到；
 - `bumpp` 默认交互式，会停在版本选择上，在非交互的工具调用里直接挂住。
 
-**Claude 干的是它两侧的活**：发版前跑完门禁、同步 README、把 dev 合回 main，然后**停下来**，把「这批该发哪个版本号」（由改动性质定 semver，不由计划定）告诉 Hubery；发版后按清单收尾并验证真正发出去的产物。
+**Codex 干的是它两侧的活**：发版前跑完门禁、同步 README、把 dev 合回 main，然后**停下来**，把「这批该发哪个版本号」（由改动性质定 semver，不由计划定）告诉 Hubery；发版后按清单收尾并验证真正发出去的产物。
 
 ⚠️ **`bumpp` 推 tag 与 `npm publish` 之间有一个不一致窗口**：tag 和 GitHub Release 已经生成，npm 上却还是旧版本。v1.3.0 实测踩到过（卡在 OTP），补一条 `npm publish --otp=<码>` 就收口。看到这个状态不要删 tag、不要重新 bump——补发就是正解。
 
@@ -35,7 +35,7 @@
 
 1. **发版前：把 dev 合回 main**，在 main 上发。否则 tag 指向的不是默认分支，别人 clone 下来和 Release 的「Source code」都是旧代码。
 2. **发版前：检查 README 是否需要同步。** 逐条对照本版改动看这几处——`参数说明`（新增/删除的 flag）、`当前可用模板`（模板增删）、`快速开始`的示例命令、徽章。README 是唯一面向使用者的文档，代码改了它没跟上，用户看到的就是错的。
-3. **发版：由 Hubery 执行**（必要时先 `npm login`，然后 `pnpm release`）。**Claude 到这里停手**，理由见上面那节。
+3. **发版：由 Hubery 执行**（必要时先 `npm login`，然后 `pnpm release`）。**Codex 到这里停手**，理由见上面那节。
 4. **发版后：`bumpp` 的发版提交只在 main 上**，记得把 `dev` 快进到 `main`，否则下一轮开工时 dev 上的版本号是错的。
 5. **发版后：在 [timeline.md](./timeline.md) 记一行**，写清版本号、npm 是否上线、tag 与 GitHub Release 是否生成，并更新 [roadmap.md](./roadmap.md) 的「📍 当前状态 · 已发布」。
 6. **发版后：验证的是真正发出去的产物**，不是本地构建。`npm view <pkg> version` 看版本，下载 tarball 核对文件清单，再 `npx <pkg>@<版本>` 真跑一次——本地 dist 正确不等于发布产物正确（`files` 字段配错、npm 剔除 `.npmrc`/`.gitignore` 这类问题只在这一步暴露）。

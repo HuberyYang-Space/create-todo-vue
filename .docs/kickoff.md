@@ -5,13 +5,13 @@
 ## 给 Hubery：开场贴这段
 
 开新会话时把下面这段整个贴进去就行，不用再手写状态——状态由 [roadmap.md](./roadmap.md)
-的「📍 当前状态」承载，那里是最新的。**每次收工前记得让 Claude 更新它。**
+的「📍 当前状态」承载，那里是最新的。**每次收工前记得让 Codex 更新它。**
 
 ```text
 接手 create-todo-vue（~/Desktop/code/create-todo-vue）。本次做 <条目 ID>。
 
 开工前先读三份东西，按顺序：
-1. CLAUDE.md —— 现役禁令、每次必读的常驻索引、以及开头那节「功能开发一律走
+1. AGENTS.md —— 现役禁令、每次必读的常驻索引、以及开头那节「功能开发一律走
    superpowers 全流程」。那节没有例外，不接受「改动小所以跳过」。
    特别留意「四条验证标准」。需要细节时按它的「改之前先读」索引去翻 .docs/。
 2. .docs/roadmap.md —— 「📍 当前状态」和「🗂 待办」是唯一排期依据，
@@ -22,7 +22,7 @@
 以及你打算怎么做。设计等我确认才动代码。
 
 几条最容易踩的：
-- CLAUDE.md 和整个 .docs/ 都已纳入版本管理（2026-09-21 改的），跟着分支和 worktree 走，
+- AGENTS.md 和整个 .docs/ 都已纳入版本管理（2026-09-21 改的），跟着分支和 worktree 走，
   改了就要跟着一起提交。它们不在 package.json 的 files 里，不会发进 npm 包。只有 spec.md 仍不进版本库。
 - 没跑过验证不许标 ✅，报告里要贴真实命令输出。
 - 给存量代码补的测试「一次就绿」不算证据，要用变异测试证明断言有牙齿。
@@ -33,13 +33,13 @@
 - 不许报我没验证过的因果关系。
 - 发版我自己来：npm login 和 pnpm release 由我执行，你到那一步停手，把该发的
   版本号告诉我。发版前后的准备和验证仍然归你。
-- 会话回复中文；代码注释中文；commit message 英文（以项目 CLAUDE.md 为准）。
-- 我说「提交」时走 /commit skill，该 skill 规定不加 Co-Authored-By trailer。
+- 会话回复中文；代码注释中文；commit message 英文（以项目 AGENTS.md 为准）。
+- 我说「提交」时走 $commit skill，该 skill 规定不加 Co-Authored-By trailer。
 ```
 
-## 给 Claude：开口之前先核实这六项
+## 给 Codex：开口之前先核实这六项
 
-读完上面那几份文件后，**不要照抄 [roadmap.md](./roadmap.md) 或 [CLAUDE.md](../CLAUDE.md)
+读完上面那几份文件后，**不要照抄 [roadmap.md](./roadmap.md) 或 [AGENTS.md](../AGENTS.md)
 里的状态转述**——它们可能已经过期，一律以下面这些命令的实际输出为准：
 
 | 要核实的 | 怎么核实 |

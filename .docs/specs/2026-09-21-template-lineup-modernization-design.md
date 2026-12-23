@@ -69,7 +69,7 @@ pnpm 11 换了启动方式故无事。
    **联网，只手动跑，不进 CI 也不进 E2E**（E2E 铁律是不联网）。
 4. **维持 vanilla / vue / lit 三框架**，官方其余十几个不补。
 
-## 要写进 CLAUDE.md 的三条契约（Hubery 已同意）
+## 要写进 AGENTS.md 的三条契约（Hubery 已同意）
 
 1. 只镜像 vanilla / vue / lit 三个框架，官方其余不补。
    不写明的话，下个会话会把「官方有 react 我们没有」当成疏漏补上。

@@ -48,7 +48,7 @@ describe('模板注册表', () => {
    * 改 `display`、改 `link`、或动 getLabel 的拼接，三处任意一处它都变红。
    *
    * URL 里的 `Hub-yang` 不是漏改——本仓库已迁到组织 `HuberyYang-Space`，
-   * 但 my-vue-dev-template 仍在个人账号下（见 CLAUDE.md 的现役禁令）。
+   * 但 my-vue-dev-template 仍在个人账号下（见 AGENTS.md 的现役禁令）。
    */
   it('vue-dev 的标签亮出上游仓库地址', () => {
     const vueDev = FRAMEWORKS

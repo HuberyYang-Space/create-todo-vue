@@ -50,10 +50,10 @@
 
 ## 🔧 维护规则
 
-**这一节主要给 Claude 读。**
+**这一节主要给 Codex 读。**
 
-1. **挑活**：Hubery 从表里挑条目（可以直接报 ID，如「做 CTV-01」）。Claude 不自作主张选条目。
-2. **开工**：立即把该条目状态改为 🚧，并在「📍 当前状态 · 进行中」填上 ID 和条目名。然后**走 [CLAUDE.md](../CLAUDE.md) 的「功能开发一律走 superpowers 全流程」**（brainstorming → 设计确认 → TDD → 验证），条目再小也不跳过。
+1. **挑活**：Hubery 从表里挑条目（可以直接报 ID，如「做 CTV-01」）。Codex 不自作主张选条目。
+2. **开工**：立即把该条目状态改为 🚧，并在「📍 当前状态 · 进行中」填上 ID 和条目名。然后**走 [AGENTS.md](../AGENTS.md) 的「功能开发一律走 superpowers 全流程」**（brainstorming → 设计确认 → TDD → 验证），条目再小也不跳过。
 3. **完成**：条目做完**且通过验证**（`pnpm typecheck` / `lint` / `test` 全绿，必要时附真实运行输出）后，状态改 ✅，清空「进行中」，并在 [timeline.md](./timeline.md) 补一行。**没验证过不许标 ✅。**
 4. **发版**：走 [release.md](./release.md) 的六步发版清单——发版前合回 `main`、**检查 README 是否需要同步更新**；发版后把 `dev` 快进到 `main`、在 [timeline.md](./timeline.md) 记一行（版本号 / npm 是否上线 / tag 与 Release 是否生成）、更新本文件的「📍 当前状态 · 已发布」，并对**真正发出去的产物**做验证而不是本地构建。**版本号在发版时才确定**（由那一批改动的性质定 semver），发完把这批条目挪进 [archive.md](./archive.md) 里新的「已发布 · vX.Y.Z」小节归档。
 5. **新想法**：会话中冒出的新功能想法，追加到 [backlog.md](./backlog.md)，**不擅自挪进本文件的待办**。进不进待办、排在哪个主题、优先级多高，都是 Hubery 的决定。
